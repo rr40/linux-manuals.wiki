@@ -29,3 +29,16 @@ default via 10.0.2.2 dev eth0
 10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15
 169.254.0.0/16 dev eth0 scope link metric 1000
 ```
+
+Поменяем секцию в файле `/etc/network/interfaces`, чтобы сетевой адрес и настройки стали статичными
+
+```
+auto eth0
+iface eth0 inet static
+address 10.0.2.15
+netmask 255.255.255.0
+# route to ssh/vpn server:
+post-up /sbin/ip route add 188.166.29.226/32 via 10.0.2.2 dev eth0
+# route to dns server:
+post-up /sbin/ip route add 8.8.8.8/32 via 10.0.2.2 dev eth0
+```
