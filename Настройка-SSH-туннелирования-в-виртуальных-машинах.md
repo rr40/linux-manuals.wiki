@@ -75,7 +75,7 @@ net.ipv4.ip_forward = 1
 
 Здесь нужно запомнить номер tun-устройства (чтобы потом на этом же номере туннеля поднимать ssh-туннель). В данном случае - tun14. 
 
-* Сохраним настройки iptables, чтобы потом применять их при ребуте: <br>
+* Сохраним пустые настройки iptables, чтобы потом применять их при запуске скрипта: <br>
    $ iptables-save > /etc/iptables
 
 
@@ -139,8 +139,10 @@ sleep 20
 /sbin/ip route replace 8.8.8.8/32 via 192.168.0.1 dev tun14
 # прописываем дефолт-маршрут через туннель: 
 /sbin/ip route replace default via 192.168.0.1 dev tun14
+# почистим iptables: 
+cat /etc/iptables | /sbin/iptables-restore
 # включаем NAT для сети с виртуалками (сеть на интерфейсе eth1 роутера)
-iptables -A POSTROUTING -s 192.168.55.0/24 -o tun14 -j MASQUERADE
+/sbin/iptables -A POSTROUTING -s 192.168.55.0/24 -o tun14 -j MASQUERADE
 ```
 
 * скрипт делаем исполняемым: chmod +x /usr/bin/tunnel.sh
