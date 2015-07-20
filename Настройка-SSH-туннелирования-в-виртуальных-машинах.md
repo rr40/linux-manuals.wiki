@@ -73,10 +73,6 @@ netmask 255.255.255.0
 net.ipv4.ip_forward = 1
 ```
 
-* Теперь в iptables на роутере нужно "включить nat" для сети, которую мы сконфигурировали на роутере на интерфейсе eth1. Если по примеру выше, то: 
-```
-iptables -A POSTROUTING -s 192.168.55.0/24 -o tun14 -j MASQUERADE
-```
 Здесь нужно запомнить номер tun-устройства (чтобы потом на этом же номере туннеля поднимать ssh-туннель). В данном случае - tun14. 
 
 * Сохраним настройки iptables, чтобы потом применять их при ребуте: <br>
@@ -143,8 +139,8 @@ sleep 20
 /sbin/ip route replace 8.8.8.8/32 via 192.168.0.1 dev tun14
 # прописываем дефолт-маршрут через туннель: 
 /sbin/ip route replace default via 192.168.0.1 dev tun14
-# применяем iptables, включается NAT:
-cat /etc/iptables | /sbin/iptables-restore
+# включаем NAT для сети с виртуалками (сеть на интерфейсе eth1 роутера)
+iptables -A POSTROUTING -s 192.168.55.0/24 -o tun14 -j MASQUERADE
 ```
 
 * скрипт делаем исполняемым: chmod +x /usr/bin/tunnel.sh
