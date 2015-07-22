@@ -103,8 +103,9 @@ net.ipv4.ip_forward = 1
 * Определим сетевую карту на удаленном сервере, через которую он "ходит в интернет": <br>
  $ /sbin/ip route get 8.8.8.8 | awk '/ dev / {for(i=1;i<=NF;i++)if($i~/dev/)print $(i+1)}' <br>
 
-* включим NAT для трафика с роутера: <br>
- $ iptables -A POSTROUTING -s 192.168.0.0/30 -o eth0 -j MASQUERADE<br>
+* включим NAT для трафика с роутера:
+iptables -A POSTROUTING -s 192.168.0.0/30 -o eth0 -j MASQUERADE<br>
+iptables -t nat -A POSTROUTING -s 192.168.0.0/30 -o eth0 -j MASQUERADE
 Где 192.168.0.0/30 - сеть внутри туннеля между роутером и удаленным сервером, а eth0 - внешняя сетевая карта удаленного сервера. 
 
 * сохраним настройки iptables<br>
