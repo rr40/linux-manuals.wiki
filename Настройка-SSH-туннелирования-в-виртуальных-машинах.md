@@ -146,7 +146,7 @@ sleep 20
 # почистим iptables: 
 cat /etc/iptables | /sbin/iptables-restore
 # включаем NAT для сети с виртуалками (сеть на интерфейсе eth1 роутера)
-/sbin/iptables -A POSTROUTING -s 192.168.55.0/24 -o tun14 -j MASQUERADE
+/sbin/iptables -A POSTROUTING -t nat -s 192.168.55.0/24 -o tun14 -j MASQUERADE
 ```
 
 * скрипт делаем исполняемым: chmod +x /usr/bin/tunnel.sh
